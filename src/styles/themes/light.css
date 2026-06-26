@@ -1,39 +1,47 @@
 /* Light theme tokens. Applied when an ancestor sets [data-theme="light"] (default) */
 [data-theme="light"] {
-  --accent: #FF7A1A; /* brighter for light */
-  --accent-dark: #EA580C;
-  --accent-rgb: 255, 122, 26;
+  --accent: #1565FF;
+  --accent-dark: #0D47D0;
+  --accent-rgb: 21, 101, 255;
 
-  --black: 15, 18, 25;
-  --gray: 96, 115, 159;
-  --gray-light: 229, 233, 240;
-  --gray-dark: 34, 41, 57;
+  --cyan-accent: #00E5FF;
+  --cyan-rgb: 0, 229, 255;
 
-  --background: #ffffff;
-  --foreground: #0f1219;
+  --navy: #0A0F1E;
+  --slate-blue: #1A2A4A;
+  --lavender: #C8D8FF;
+  --lavender-muted: #A0B4E0;
+
+  --black: 10, 15, 30;
+  --gray: 130, 150, 200;
+  --gray-light: 229, 233, 245;
+  --gray-dark: 30, 40, 70;
+
+  --background: #F0F4FF;
+  --foreground: #0A0F1E;
   --card: #ffffff;
-  --card-foreground: #0f1219;
+  --card-foreground: #0A0F1E;
   --popover: #ffffff;
-  --popover-foreground: #0f1219;
+  --popover-foreground: #0A0F1E;
   --primary: var(--accent);
   --primary-foreground: #ffffff;
-  --secondary: #FFB36B;
-  --secondary-foreground: #0f1219;
-  --muted: rgb(246, 247, 249);
-  --muted-foreground: rgb(96, 115, 159);
-  --accent-foreground: #0f1219;
+  --secondary: #4A90D9;
+  --secondary-foreground: #ffffff;
+  --muted: rgb(240, 244, 255);
+  --muted-foreground: rgb(130, 150, 200);
+  --accent-foreground: #ffffff;
 
   /* Semantic Color Tokens for components */
   --color-text-primary: rgb(var(--black));
   --color-text-secondary: rgb(var(--gray-dark));
   --color-text-muted: rgb(var(--gray));
   --color-bg-primary: var(--background);
-  --color-bg-secondary: rgba(0, 0, 0, 0.03);
-  --color-bg-tertiary: rgba(0, 0, 0, 0.05);
+  --color-bg-secondary: #E8EDF5;
+  --color-bg-tertiary: #DDE3EF;
 
   /* Borders */
-  --color-border: rgba(0, 0, 0, 0.12);
-  --color-border-light: rgba(0, 0, 0, 0.08);
+  --color-border: rgba(21, 101, 255, 0.15);
+  --color-border-light: rgba(21, 101, 255, 0.08);
 
   --info: #38bdf8;
   --info-foreground: #082f49;
@@ -44,8 +52,8 @@
   --error: #ef4444;
   --error-foreground: #ffffff;
 
-  --border: rgb(229, 233, 240);
-  --input: rgb(229, 233, 240);
+  --border: rgb(210, 220, 240);
+  --input: rgb(210, 220, 240);
   --outline: var(--accent);
 }
 

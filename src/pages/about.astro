@@ -1,27 +1,44 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/sections/Footer.astro';
+import Header from '../components/sections/Header.astro';
 import GlowLineSeparator from '@/components/ui/separator/GlowLineSeparator.astro';
-const pageTitle = 'About Me';
-const pageDescription = 'Learn more about my background and approach to software engineering.';
+import yoImage from '../assets/images/Yo.jpg';
+const pageTitle = 'Sobre mí';
+const pageDescription = 'Conoce más sobre mi trayectoria y enfoque en el desarrollo de software.';
 ---
 
-<Layout title={pageTitle} description={pageDescription} pubDate={new Date()} showHeader={false}>
-  <p>
-    Hey! I'm a senior software engineer who loves designing reliable systems and shipping products that feel great to use.
-  </p>
-  <p>
-    I work across the stack with TypeScript, Node.js, React/Next.js, and PostgreSQL. I care deeply about readable code,
-    strong tests, and observability. My approach: ship small, iterate quickly, measure outcomes.
-  </p>
-  <p>
-    Recent highlights include leading a migration from a monolith to well‑scoped services, improving p95 latency,
-    and introducing CI/CD with preview environments and quality gates.
-  </p>
-  <p>
-    Outside of feature work, I enjoy mentoring, documentation, and building design‑system components that make teams faster.
-    Always learning—and always happy to collaborate on meaningful problems.
-  </p>
+<!doctype html>
+<html lang="es" data-theme="dark" class="dark">
+  <head>
+    <BaseHead title={pageTitle} description={pageDescription} />
+  </head>
+  <body>
+    <Header />
+    <main class="use-utility-layout">
+      <div class="mx-auto max-w-3xl px-4 py-10 text-center">
+        <div class="flex justify-center mb-6">
+          <img src={yoImage.src} alt="Camilo Buitrago Carmona" class="w-48 h-48 rounded-full object-cover shadow-lg" />
+        </div>
+        <h1 class="text-3xl font-bold text-foreground mb-8">Camilo Buitrago Carmona</h1>
+        <div class="text-left text-[color:var(--color-text-secondary)] space-y-4">
+          <p>
+            ¡Hola! Soy Camilo Buitrago Carmona, estudiante de Ingeniería de Sistemas y Computación en la Universidad de Caldas y desarrollador web en formación.
+          </p>
+          <p>
+            Me interesa crear soluciones digitales funcionales, bien estructuradas y pensadas para brindar una buena experiencia al usuario. Tengo conocimientos en tecnologías como Angular, React, Astro, Git, GitHub, Firebase, Bootstrap y Tailwind, y me gusta seguir aprendiendo constantemente para fortalecer mis habilidades en el desarrollo de software.
+          </p>
+          <p>
+            Me caracterizo por mi liderazgo, responsabilidad y disposición para trabajar en equipo. Disfruto colaborar con otras personas, compartir conocimientos y apoyar el desarrollo de proyectos donde la organización, la comunicación y la planeación sean parte fundamental del proceso.
+          </p>
+          <p>
+            Más allá de escribir código, me interesa participar en la construcción de ideas, aportar soluciones y contribuir a que los proyectos avancen de manera clara, ordenada y con propósito.
+          </p>
+        </div>
+      </div>
 
-  <GlowLineSeparator />
-
-</Layout>
+      <GlowLineSeparator />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,28 +1,17 @@
 export const studies = [
   {
-    title: "B.S. in Computer Science",
-    institution: "State University",
+    title: "Técnico Profesional en Programación de Computadores",
+    institution: "Universidad Autónoma de Manizales",
     description:
-      "Core CS foundations: data structures, algorithms, operating systems, networking, and databases; team capstone in web systems.",
-    tags: [
-      "Algorithms",
-      "Data Structures",
-      "Operating Systems",
-      "Databases",
-      "Networking",
-    ],
+      "Web/Multimedia Management and Webmaster. Formación en fundamentos de programación, desarrollo web y gestión de contenidos multimedia.",
+    tags: ["Programación", "Desarrollo Web", "Multimedia"],
   },
   {
-    title: "M.S. in Software Engineering",
-    institution: "Tech Institute",
+    title: "Estudiante de Ingeniería de Sistemas",
+    institution: "Universidad de Caldas",
     description:
-      "Focus on distributed systems, testing strategies, and cloud architecture; thesis on resilience patterns in microservices.",
-    tags: [
-      "Distributed Systems",
-      "Cloud Architecture",
-      "Testing",
-      "Microservices",
-    ],
+      "Enfocado en la solución de problemas, diseño y automatización con software, con formación en estructuras de datos, algoritmos y desarrollo de aplicaciones.",
+    tags: ["Ingeniería de Sistemas", "Algoritmos", "Automatización"],
   },
 ];
 

@@ -1,64 +1,74 @@
 /* Dark theme tokens. Applied when an ancestor sets [data-theme="dark"] or .dark */
 [data-theme="dark"],
 .dark {
-  /* Primary Brand Colors (Flowing Orange) */
-  --accent: #FF8A4C;
-  --accent-dark: #F97316;
-  --accent-rgb: 255, 138, 76;
+  /* Primary Brand Colors — Royal Blue */
+  --accent: #1565FF;
+  --accent-dark: #0D47D0;
+  --accent-rgb: 21, 101, 255;
+
+  /* Cyan accent for glows */
+  --cyan-accent: #00E5FF;
+  --cyan-rgb: 0, 229, 255;
+
+  /* Navy base */
+  --navy: #0A0F1E;
+  --slate-blue: #1A2A4A;
+  --lavender: #C8D8FF;
+  --lavender-muted: #A0B4E0;
 
   /* Neutral Colors */
   --black: 255, 255, 255;
-  --gray: 171, 178, 191;
-  --gray-light: 40, 44, 52;
-  --gray-dark: 220, 223, 228;
-  --background: #050505;
+  --gray: 160, 180, 220;
+  --gray-light: 40, 50, 80;
+  --gray-dark: 200, 216, 255;
+  --background: #0A0F1E;
 
   /* Semantic Color Tokens */
   --color-text-primary: rgb(var(--black));
-  --color-text-secondary: rgb(var(--gray-dark));
-  --color-text-muted: rgb(var(--gray));
+  --color-text-secondary: #C8D8FF;
+  --color-text-muted: #A0B4E0;
   --color-bg-primary: var(--background);
-  --color-bg-secondary: rgba(255, 255, 255, 0.05);
-  --color-bg-tertiary: rgba(255, 255, 255, 0.08);
-  --color-border: rgba(var(--gray-light), 0.3);
-  --color-border-light: rgba(var(--gray-light), 0.1);
+  --color-bg-secondary: #1A2A4A;
+  --color-bg-tertiary: #0D1B33;
+  --color-border: rgba(21, 101, 255, 0.25);
+  --color-border-light: rgba(21, 101, 255, 0.12);
   --color-accent-text: var(--accent);
-  --color-accent-bg: rgba(var(--accent), 0.15);
+  --color-accent-bg: rgba(21, 101, 255, 0.15);
 
   /* Translucent surfaces */
-  --surface-100: rgba(255, 255, 255, 0.05);
-  --surface-200: rgba(255, 255, 255, 0.08);
-  --surface-300: rgba(255, 255, 255, 0.12);
+  --surface-100: rgba(26, 42, 74, 0.3);
+  --surface-200: rgba(26, 42, 74, 0.5);
+  --surface-300: rgba(26, 42, 74, 0.7);
 
   /* Shadows (heavier for dark mode) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.35);
-  --shadow-xl: 0 18px 44px rgba(0, 0, 0, 0.42);
-  --shadow-2xl: 0 30px 80px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --shadow-2xl: 0 30px 80px rgba(0, 0, 0, 0.6);
 
   /* Component Specific Shadows */
   --box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    0 8px 24px rgba(0, 0, 0, 0.2),
-    0 16px 32px rgba(0, 0, 0, 0.2);
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 16px 32px rgba(0, 0, 0, 0.3);
 
   /* Map to Starwind token variables */
-  --background: #1E1E1E;
-  --foreground: rgb(243, 244, 246);
+  --background: #0A0F1E;
+  --foreground: #ffffff;
   /* Translucent card surface on dark bg */
-  --card: rgba(255, 255, 255, 0.04);
-  --card-foreground: rgb(243, 244, 246);
-  --popover: #282c34;
-  --popover-foreground: rgb(243, 244, 246);
-  --primary: #FF8A4C;
-  --primary-foreground: #0f1219;
-  --secondary: #FFB36B;
-  --secondary-foreground: rgb(243, 244, 246);
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: rgb(171, 178, 191);
-  --accent-foreground: #0f1219;
-  /* Semantic colors from old project */
+  --card: rgba(26, 42, 74, 0.5);
+  --card-foreground: #ffffff;
+  --popover: #1A2A4A;
+  --popover-foreground: #ffffff;
+  --primary: #1565FF;
+  --primary-foreground: #ffffff;
+  --secondary: #4A90D9;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(26, 42, 74, 0.4);
+  --muted-foreground: #A0B4E0;
+  --accent-foreground: #ffffff;
+  /* Semantic colors */
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
@@ -68,9 +78,9 @@
   --warning-foreground: #451a03;
   --error-foreground: #ffffff;
   /* Slightly softer borders on translucent surfaces */
-  --border: var(--surface-300);
-  --input: var(--surface-300);
-  --outline: #F97316;
+  --border: rgba(21, 101, 255, 0.25);
+  --input: rgba(21, 101, 255, 0.25);
+  --outline: #00E5FF;
 }
 
 

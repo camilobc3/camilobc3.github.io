@@ -15,30 +15,23 @@ import { logos } from '../data/logos';
 import ArrowSeparator from '../components/ui/separator/ArrowSeparator.astro'
 import GlowLineSeparator from '../components/ui/separator/GlowLineSeparator.astro'
 
-// Logos
-import astroLogo from '../assets/logos/Astro-logo.svg';
-import googleAdsLogo from '../assets/logos/GoogleAds-logo.svg';
-import posthogLogo from '../assets/logos/posthog-logo.svg';
-import notionLogo from '../assets/logos/Notion-logo.svg';
-import figmaLogo from '../assets/logos/Figma-logo.svg';
-
 // skills are imported from src/data/skills
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" class="dark">
+<html lang="es" data-theme="dark" class="dark">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <!-- JSON-LD: Organization -->
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Site Author',
+      name: 'Camilo Buitrago',
       url: new URL('/', Astro.site).toString(),
       logo: new URL('/favicon.svg', Astro.site).toString(),
       sameAs: [
-        'https://x.com/guihubie',
-        'https://www.linkedin.com/in/guilherme-hubie/',
+        'https://x.com/Camilo_bc24b',
+        'https://www.linkedin.com/in/camilo-buitrago-carmona-026a233a8/',
       ],
     })} />
 	</head>
@@ -46,21 +39,21 @@ import figmaLogo from '../assets/logos/Figma-logo.svg';
 		<Header />
 		<main>
       <HeroSection
-        title="Your Headline Goes Here!"
-        subtitle="I build softwares that brings you loyal subscribers."
+        title="Camilo Buitrago Carmona"
+        subtitle="Desarrollador web."
         showCTA
-        primaryCTA={{ text: 'View Projects', href: '/portfolio' }}
-        secondaryCTA={{ text: 'Read Blog', href: '/blog' }}
+        primaryCTA={{ text: 'Proyectos', href: '/portfolio' }}
+        secondaryCTA={{ text: 'Sobre mi', href: '/about' }}
       />
      
 
     <section class="py-6">
       <ArrowSeparator />
-      <SkillsSection title="Skills & Tools" skills={skills} />   
+      <SkillsSection title="Habilidades y Herramientas" skills={skills} />   
       <ArrowSeparator />
-      <WorkExperience title="Work Experience" items={work} />
+      <WorkExperience title="Experiencia Laboral" items={work} />
       <ArrowSeparator />
-      <Studies title="Studies" items={studies} />
+      <Studies title="Estudios" items={studies} />
       <GlowLineSeparator />
     </section>
 		</main>

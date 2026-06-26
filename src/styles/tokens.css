@@ -1,15 +1,25 @@
 /* Base design tokens and defaults. These map to Starwind's inline theme variables. */
 :root {
-  /* Brand */
-  --accent: #FF8A4C;
-  --accent-dark: #F97316;
-  --accent-rgb: 255, 138, 76;
+  /* Brand — Royal Blue */
+  --accent: #1565FF;
+  --accent-dark: #0D47D0;
+  --accent-rgb: 21, 101, 255;
+
+  /* Cyan accent for glows */
+  --cyan-accent: #00E5FF;
+  --cyan-rgb: 0, 229, 255;
+
+  /* Navy base */
+  --navy: #0A0F1E;
+  --slate-blue: #1A2A4A;
+  --lavender: #C8D8FF;
+  --lavender-muted: #A0B4E0;
 
   /* Neutrals (light baseline; dark overrides live in themes/dark.css) */
-  --black: 15, 18, 25;
-  --gray: 96, 115, 159;
-  --gray-light: 229, 233, 240;
-  --gray-dark: 34, 41, 57;
+  --black: 10, 15, 30;
+  --gray: 160, 180, 220;
+  --gray-light: 229, 233, 245;
+  --gray-dark: 30, 40, 70;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
@@ -24,19 +34,19 @@
     0 16px 32px rgba(0, 0, 0, 0.12);
 
   /* Map to Starwind token variables via inline @theme in starwind.css */
-  --background: #ffffff;
-  --foreground: #0f1219;
+  --background: #F0F4FF;
+  --foreground: #0A0F1E;
   --card: #ffffff;
-  --card-foreground: #0f1219;
+  --card-foreground: #0A0F1E;
   --popover: #ffffff;
-  --popover-foreground: #0f1219;
+  --popover-foreground: #0A0F1E;
   --primary: var(--accent);
   --primary-foreground: #ffffff;
-  --secondary: #FFB36B;
-  --secondary-foreground: #0f1219;
-  --muted: rgb(246, 247, 249);
-  --muted-foreground: rgb(96, 115, 159);
-  --accent-foreground: #0f1219;
+  --secondary: #4A90D9;
+  --secondary-foreground: #0A0F1E;
+  --muted: rgb(240, 244, 255);
+  --muted-foreground: rgb(130, 150, 200);
+  --accent-foreground: #ffffff;
   --info: #7dd3fc;
   --info-foreground: #082f49;
   --success: #86efac;
@@ -45,8 +55,8 @@
   --warning-foreground: #451a03;
   --error: #ef4444;
   --error-foreground: #ffffff;
-  --border: rgb(229, 233, 240);
-  --input: rgb(229, 233, 240);
+  --border: rgb(210, 220, 240);
+  --input: rgb(210, 220, 240);
   --outline: var(--accent);
   --radius: 0.75rem;
 }
