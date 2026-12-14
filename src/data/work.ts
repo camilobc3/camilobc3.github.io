@@ -12,6 +12,8 @@ export const workIcons = {
 export const work = [
   {
     title: "Monitor académico de técnicas de programación",
+    startDate: "2025-07-01",
+    endDate: "2026-06-11",
     company: "Universidad de Caldas",
     region: "Manizales, Colombia",
     description:
@@ -28,6 +30,8 @@ export const work = [
   },
   {
     title: "Monitor académico de estructuras de datos",
+    startDate: "2026-08-10",
+    endDate: null,
     company: "Universidad de Caldas",
     region: "Manizales, Colombia",
     description:

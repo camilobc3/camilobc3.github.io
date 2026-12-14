@@ -7,9 +7,9 @@ const { tools = [], speedMs = 100000 } = Astro.props as Props;
 
 <div class="overflow-hidden relative z-10 mx-auto px-8 py-4">
   <div class="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-    <div class="flex will-change-transform w-max translate-x-0" style={`animation: carousel-scroll ${speedMs}ms linear infinite`}>
-      {[...tools, ...tools].map((tool) => (
-        <div class="group flex flex-col items-center justify-center px-6 py-7 mx-4 min-w-[160px] md:min-w-[180px] rounded-lg">
+    <div class="carousel-track flex will-change-transform w-max translate-x-0" style={`--carousel-duration: ${speedMs}ms`}>
+      {[...tools, ...tools].map((tool, index) => (
+        <div aria-hidden={index >= tools.length ? 'true' : undefined} class="group flex flex-col items-center justify-center px-6 py-7 mx-4 min-w-[160px] md:min-w-[180px] rounded-lg">
           <div class="w-10 h-10 mb-2 flex items-center justify-center">
             <img src={tool.logo} alt={tool.name} width="40" height="40" class="w-full h-full object-contain transition duration-300 group-hover:scale-110 light:grayscale light:opacity-80 dark:invert dark:brightness-0 dark:saturate-0 dark:group-hover:filter-none" />
           </div>
@@ -21,7 +21,15 @@ const { tools = [], speedMs = 100000 } = Astro.props as Props;
 </div>
 
 <style>
-@keyframes carousel-scroll { 0% { transform: translateX(-20%); } 100% { transform: translateX(-70%); } }
+.carousel-track { animation: logo-scroll var(--carousel-duration) linear infinite; }
+.carousel-track:hover { animation-play-state: paused; }
+@keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { animation: none; }
+  .carousel-track img { transition: none; }
+  .carousel-track > [aria-hidden='true'] { display: none; }
+  .carousel-track { width: auto; flex-wrap: wrap; justify-content: center; }
+}
 </style>
 
 

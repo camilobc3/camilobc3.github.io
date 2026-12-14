@@ -1,9 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface StudyItem {
   title: string;
   institution: string;
   description: string;
   tags?: string[];
+  logo?: ImageMetadata;
 }
 
 interface Props {
@@ -15,30 +19,51 @@ const { items, title } = Astro.props as Props;
 ---
 
 <section class="w-full py-8">
-  <div class="mx-auto max-w-6xl px-4">
+  <div class="mx-auto max-w-5xl px-4">
     {title && (
-      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-6 text-foreground">{title}</h2>
+      <h2 data-reveal class="text-3xl md:text-4xl font-semibold text-left mb-10 text-foreground">{title}</h2>
     )}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      {items.map((study) => (
-        <article class="card-surface p-6">
-          <h3 class="text-xl font-semibold text-foreground">{study.title}</h3>
-          <div class="mt-1 text-sm text-[color:var(--color-text-secondary)]">{study.institution}</div>
-          <p class="mt-3 text-[color:var(--color-text-secondary)]">{study.description}</p>
-          {study.tags && study.tags.length > 0 && (
-            <div class="mt-4 flex flex-wrap gap-2">
-              {study.tags.map((tag) => (
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium" style="background: rgba(var(--accent-rgb),0.1); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.3);">
-                  {tag}
-                </span>
-              ))}
+    <div class="studies-list">
+      {items.map((study, index) => (
+        <article data-reveal data-reveal-delay={(index % 2) * 90} class="study-entry">
+          {study.logo && (
+            <div class="study-logo">
+              <Image src={study.logo} alt={`Logo de ${study.institution}`} width={120} class="university-logo" loading="lazy" />
             </div>
           )}
+          <div class="study-content">
+            <h3 class="text-xl font-semibold text-foreground">{study.title}</h3>
+            <div class="mt-1 text-sm text-[color:var(--color-text-secondary)]">{study.institution}</div>
+            <p class="mt-3 text-[color:var(--color-text-secondary)]">{study.description}</p>
+            {study.tags && study.tags.length > 0 && (
+              <ul class="study-topics" aria-label="Áreas de formación">
+                {study.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .study-entry { display: flex; align-items: flex-start; gap: 1.25rem; padding-block: 2rem; }
+  .study-entry:first-child { padding-top: 0; }
+  .study-entry + .study-entry { border-top: 1px solid var(--color-border-light); }
+  .study-logo { flex: 0 0 64px; }
+  .university-logo { display: block; width: 100%; height: auto; max-height: 100px; object-fit: contain; }
+  .study-content { min-width: 0; max-width: 68ch; }
+  .study-content p { line-height: 1.75; }
+  .study-topics { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; padding: 0; list-style: none; font-size: 0.8rem; color: var(--color-text-muted); }
+  @media (min-width: 640px) {
+    .study-entry { gap: 2rem; padding-block: 2.5rem; }
+    .study-logo { flex-basis: 100px; }
+    .university-logo { max-height: 120px; }
+  }
+</style>
 
 

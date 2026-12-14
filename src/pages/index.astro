@@ -10,8 +10,8 @@ import WorkExperience from '../components/sections/WorkExperience.astro';
 import { work } from '../data/work';
 import Studies from '../components/sections/Studies.astro';
 import { studies } from '../data/studies';
-import Carousel from '../components/ui/carousel/Carousel.astro';
-import { logos } from '../data/logos';
+import DevelopmentApproach from '../components/sections/DevelopmentApproach.astro';
+import ScrollReveal from '../components/ui/ScrollReveal.astro';
 import ArrowSeparator from '../components/ui/separator/ArrowSeparator.astro'
 import GlowLineSeparator from '../components/ui/separator/GlowLineSeparator.astro'
 
@@ -39,17 +39,18 @@ import GlowLineSeparator from '../components/ui/separator/GlowLineSeparator.astr
 		<Header />
 		<main>
       <HeroSection
-        title="Camilo Buitrago Carmona"
-        subtitle="Desarrollador web."
+        title="¡Hola soy Camilo!"
+        subtitle="Desarrollador full stack"
         showCTA
         primaryCTA={{ text: 'Proyectos', href: '/portfolio' }}
-        secondaryCTA={{ text: 'Sobre mi', href: '/about' }}
+        secondaryCTA={{ text: 'Sobre mí', href: '/about' }}
       />
      
 
     <section class="py-6">
       <ArrowSeparator />
-      <SkillsSection title="Habilidades y Herramientas" skills={skills} />   
+      <DevelopmentApproach />
+      <SkillsSection title="Habilidades y tecnologías" skills={skills} />
       <ArrowSeparator />
       <WorkExperience title="Experiencia Laboral" items={work} />
       <ArrowSeparator />
@@ -58,5 +59,6 @@ import GlowLineSeparator from '../components/ui/separator/GlowLineSeparator.astr
     </section>
 		</main>
 		<Footer />
+    <ScrollReveal />
 	</body>
 </html>

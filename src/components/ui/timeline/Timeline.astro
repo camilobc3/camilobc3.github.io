@@ -51,7 +51,7 @@ const { items, centered = true } = props;
       {items.map((item, index) => {
         const isLeft = index % 2 === 0;
         return (
-          <div class:list={[
+          <div data-reveal class:list={[
             'relative flex items-stretch',
             isLeft ? 'justify-start' : 'justify-end',
           ]}>
@@ -100,7 +100,7 @@ const { items, centered = true } = props;
     <div class="pointer-events-none absolute inset-y-0 left-0 md:left-5 w-px bg-[var(--border)]"></div>
     <div class="space-y-8 md:space-y-12">
       {items.map((item) => (
-        <div class="relative pl-5 md:pl-16">
+        <div data-reveal class="relative pl-5 md:pl-16">
           <div class="absolute left-0 md:left-5 top-3 md:top-4 size-2 md:size-3 rounded-full bg-[var(--accent)] ring-2 md:ring-4 ring-[color:var(--background)]"></div>
           <div class="card-surface p-4 md:p-6 w-full min-w-0">
             <div class="mb-2 space-y-1">

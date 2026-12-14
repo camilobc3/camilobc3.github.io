@@ -1,0 +1,192 @@
+---
+interface ExperienceItem {
+  title: string;
+  company: string;
+  region: string;
+  description: string;
+  technologies?: string[];
+  startDate?: string;
+  endDate?: string | null;
+}
+
+interface Props { items: ExperienceItem[] }
+
+const { items } = Astro.props;
+const experiences = [...items].sort((a, b) => (a.startDate ?? '').localeCompare(b.startDate ?? ''));
+const dateFormatter = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:00:00Z`));
+---
+
+<experience-timeline>
+  <div class="timeline-track" aria-hidden="true"><div class="timeline-progress" data-progress></div></div>
+  <ol class="experience-list" aria-label="Trayectoria laboral">
+    {experiences.map((item) => (
+      <li class="experience-entry" data-entry>
+        <span class="experience-node" data-node aria-hidden="true"></span>
+        <article class="experience-copy" data-copy>
+          {item.startDate && (
+            <p class="experience-period">
+              <time datetime={item.startDate}>{formatDate(item.startDate)}</time>
+              <span aria-hidden="true"> — </span><span class="sr-only"> hasta </span>
+              {item.endDate ? <time datetime={item.endDate}>{formatDate(item.endDate)}</time> : <span class="current-period">Actualidad</span>}
+            </p>
+          )}
+          <h3 class="experience-title">{item.title}</h3>
+          <p class="experience-company">{item.company}</p>
+          <p class="experience-region">{item.region}</p>
+          <p class="experience-description">{item.description}</p>
+          {item.technologies && item.technologies.length > 0 && (
+            <ul class="experience-technologies" aria-label="Tecnologías y áreas de trabajo">
+              {item.technologies.map((technology) => <li>{technology}</li>)}
+            </ul>
+          )}
+        </article>
+      </li>
+    ))}
+  </ol>
+</experience-timeline>
+
+<script>
+  class ExperienceTimeline extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      const entries = Array.from(this.querySelectorAll<HTMLElement>('[data-entry]'));
+      const nodes = Array.from(this.querySelectorAll<HTMLElement>('[data-node]'));
+      const track = this.querySelector<HTMLElement>('.timeline-track');
+      const progress = this.querySelector<HTMLElement>('[data-progress]');
+      if (!entries.length || !track || !progress) return;
+
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const animations = new Set<Animation>();
+      const visible = new Set<HTMLElement>();
+      let frame = 0;
+      let start = 0;
+      let length = 0;
+
+      const update = () => {
+        frame = 0;
+        const readingPosition = window.innerHeight * 0.6;
+        const top = this.getBoundingClientRect().top;
+        let active: HTMLElement | undefined;
+        let nearest = Infinity;
+
+        entries.forEach((entry) => {
+          const rect = entry.getBoundingClientRect();
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+          const distance = Math.abs(rect.top - window.innerHeight * 0.4);
+          if (distance < nearest) { nearest = distance; active = entry; }
+        });
+        entries.forEach((entry) => entry.classList.toggle('is-active', entry === active));
+
+        let amount = length > 0 ? Math.max(0, Math.min(1, (readingPosition - top - start) / length)) : 0;
+        if (motion.matches) {
+          // Discrete milestones instead of continuous movement.
+          const reached = nodes.reduce((last, node, index) => node.getBoundingClientRect().top <= readingPosition ? index : last, -1);
+          amount = reached >= 0 && length > 0 ? (nodes[reached].getBoundingClientRect().top + nodes[reached].offsetHeight / 2 - top - start) / length : 0;
+        }
+        progress.style.transform = `scaleY(${Math.max(0, Math.min(1, amount))})`;
+      };
+
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      const measure = () => {
+        const top = this.getBoundingClientRect().top;
+        start = nodes[0].getBoundingClientRect().top - top + nodes[0].offsetHeight / 2;
+        const last = nodes[nodes.length - 1];
+        length = last.getBoundingClientRect().top - top + last.offsetHeight / 2 - start;
+        track.style.top = `${start}px`;
+        track.style.height = `${length}px`;
+        schedule();
+      };
+
+      const observer = new IntersectionObserver((changes) => {
+        changes.forEach((change) => {
+          const entry = change.target as HTMLElement;
+          entry.classList.toggle('is-visible', change.isIntersecting);
+          if (change.isIntersecting) {
+            visible.add(entry);
+            entry.classList.add('is-reached');
+            if (!entry.hasAttribute('data-revealed')) {
+              entry.setAttribute('data-revealed', '');
+              if (!motion.matches) {
+                const copy = entry.querySelector<HTMLElement>('[data-copy]')!;
+                const animation = copy.animate([
+                  { opacity: 0, transform: 'translateY(16px)' },
+                  { opacity: 1, transform: 'translateY(0)' },
+                ], { duration: 500, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
+                animations.add(animation);
+                animation.onfinish = () => animations.delete(animation);
+              }
+            }
+          } else visible.delete(entry);
+        });
+        schedule();
+      }, { threshold: 0 });
+
+      const onScroll = () => {
+        // Only update while the timeline is on screen.
+        if (visible.size) schedule();
+      };
+      const onMotionChange = () => {
+        if (motion.matches) {
+          animations.forEach((animation) => animation.cancel());
+          animations.clear();
+        }
+        schedule();
+      };
+      const resizeObserver = new ResizeObserver(measure);
+      entries.forEach((entry) => observer.observe(entry));
+      resizeObserver.observe(this);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', measure);
+      motion.addEventListener('change', onMotionChange);
+      measure();
+
+      this.cleanup = () => {
+        observer.disconnect();
+        resizeObserver.disconnect();
+        cancelAnimationFrame(frame);
+        animations.forEach((animation) => animation.cancel());
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', measure);
+        motion.removeEventListener('change', onMotionChange);
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  if (!customElements.get('experience-timeline')) customElements.define('experience-timeline', ExperienceTimeline);
+</script>
+
+<style>
+  experience-timeline { display: block; position: relative; text-align: left; --rail-x: 6px; }
+  .timeline-track { position: absolute; left: var(--rail-x); top: 10px; bottom: 0; width: 1px; background: var(--color-border-light); pointer-events: none; }
+  .timeline-progress { width: 100%; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+  .experience-list { list-style: none; padding: 0; margin: 0; }
+  .experience-entry { position: relative; padding: 0 0 3.5rem 2rem; }
+  .experience-entry:last-child { padding-bottom: 0; }
+  .experience-node { position: absolute; left: calc(var(--rail-x) - 4px); top: 6px; width: 9px; height: 9px; border: 1px solid var(--color-text-muted); border-radius: 50%; background: var(--background); transition: background-color 220ms ease, border-color 220ms ease; }
+  .is-reached .experience-node { border-color: var(--accent); }
+  .is-visible .experience-node, .is-active .experience-node { background: var(--accent); border-color: var(--accent); }
+  .experience-period { margin: 0 0 0.75rem; font-size: 0.8rem; line-height: 1.6; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .current-period { color: var(--accent); font-weight: 600; }
+  .experience-title { margin: 0; max-width: 34ch; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.3; letter-spacing: -0.025em; font-weight: 600; color: var(--foreground); transition: color 220ms ease; }
+  .is-active .experience-title { color: var(--accent); }
+  .experience-company { margin: 0.75rem 0 0; font-size: 1rem; font-weight: 500; color: var(--foreground); }
+  .experience-region { margin: 0.2rem 0 0; font-size: 0.85rem; color: var(--color-text-muted); }
+  .experience-description { max-width: 68ch; margin: 1.25rem 0 0; line-height: 1.8; color: var(--color-text-secondary); }
+  .experience-technologies { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; list-style: none; padding: 0; margin: 1.25rem 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) {
+    experience-timeline { --rail-x: 8px; }
+    .experience-entry { padding-left: 3rem; padding-bottom: 4.5rem; }
+    .experience-period { font-size: 0.875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .experience-node, .experience-title { transition: none; }
+  }
+</style>

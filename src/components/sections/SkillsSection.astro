@@ -1,42 +1,167 @@
 ---
-import Carousel from '../ui/carousel/Carousel.astro';
+import type { Skill } from '../../data/skills';
 import { logos } from '../../data/logos';
-interface SkillItem {
-  icon: string; // inline SVG
-  title: string;
-  description: string;
-}
+import Carousel from '../ui/carousel/Carousel.astro';
 
-interface Props {
-  title?: string;
-  skills: SkillItem[];
-}
-
-const { title, skills } = Astro.props as Props;
+interface Props { title?: string; skills: Skill[] }
+const { title = 'Habilidades y tecnologías', skills } = Astro.props;
+const sectionId = `skills-${crypto.randomUUID()}`;
+const labels: Record<string, string> = {
+  arquitectura: 'Arquitectura', frontend: 'Frontend', backend: 'Backend',
+  automatizacion: 'Agentes de IA', despliegue: 'Despliegue',
+};
 ---
 
-<section class="w-full py-8">
-  <div class="mx-auto max-w-6xl px-4">
-    {title && (
-      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-6 text-foreground">{title}</h2>
-    )}
-  
-    <div class="mb-6">
-      <Carousel tools={logos} />
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      {skills.map((skill) => (
-        <div class="card-surface p-6 group transition-transform duration-200 hover:-translate-y-1 hover:elevate-lg">
-          <div class="flex flex-col items-center text-center">
-            <div class="mb-4 rounded-xl size-[48px] flex items-center justify-center text-[var(--accent)] opacity-90 transition-all duration-300 will-change-transform group-hover:scale-110 group-hover:opacity-100 [&>svg]:w-6 [&>svg]:h-6" style="background: rgba(var(--accent-rgb),0.08);" set:html={skill.icon} />
-            <h3 class="text-xl font-semibold text-foreground mb-2">{skill.title}</h3>
-            <p class="text-[color:var(--color-text-muted)] leading-relaxed max-w-prose">{skill.description}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+<section class="w-full py-8" aria-labelledby={`${sectionId}-title`}>
+  <div class="mx-auto max-w-5xl px-4">
+    <h2 id={`${sectionId}-title`} data-reveal class="text-3xl md:text-4xl font-semibold text-center mb-6 text-foreground">{title}</h2>
+    <div data-reveal class="mb-8"><Carousel tools={logos} /></div>
+    <skill-explorer data-reveal role="region" aria-label="Explorar habilidades">
+      <div class="skills-menu" data-skills-menu role="tablist" aria-label="Habilidades" aria-orientation="vertical" hidden>
+        {skills.map((skill) => (
+          <button type="button" class="skill-option" id={`${sectionId}-${skill.id}-tab`} role="tab" aria-controls={`${sectionId}-${skill.id}-panel`} aria-selected="false" tabindex="-1" data-skill-tab>
+            <span class="skill-icon" aria-hidden="true" set:html={skill.icon} />
+            <span>{skill.title}</span>
+          </button>
+        ))}
+      </div>
+      <div class="skill-navigation" data-navigation hidden>
+        <button type="button" class="skill-arrow" data-previous aria-label="Habilidad anterior" aria-controls={`${sectionId}-content`}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+        </button>
+        <p class="skill-position" aria-live="polite" aria-atomic="true">
+          <span data-category>{skills[0] ? labels[skills[0].id] ?? skills[0].title : ''}</span>
+          <span class="skill-count" data-count>{skills.length ? `1 de ${skills.length}` : ''}</span>
+        </p>
+        <button type="button" class="skill-arrow" data-next aria-label="Habilidad siguiente" aria-controls={`${sectionId}-content`}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+        </button>
+      </div>
+      <div id={`${sectionId}-content`} class="skills-content">
+        {skills.map((skill) => (
+          <article id={`${sectionId}-${skill.id}-panel`} class="skill-detail" data-skill-panel data-category-name={labels[skill.id] ?? skill.title} aria-labelledby={`${sectionId}-${skill.id}-title`}>
+            <span class="detail-icon" aria-hidden="true" set:html={skill.icon} />
+            <h3 id={`${sectionId}-${skill.id}-title`} class="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{skill.title}</h3>
+            <p class="mt-4 leading-relaxed text-[color:var(--color-text-secondary)]">{skill.description}</p>
+            <p class="mt-7 mb-3 text-xs font-semibold uppercase tracking-widest text-[color:var(--color-text-muted)]">Tecnologías y prácticas</p>
+            <ul class="technology-list">{skill.technologies.map((technology) => <li>{technology}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </skill-explorer>
   </div>
 </section>
 
+<script>
+  class SkillExplorer extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized) return;
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('[data-skill-panel]'));
+      if (!panels.length) return;
+      this.dataset.initialized = 'true';
+      const previous = this.querySelector<HTMLButtonElement>('[data-previous]')!;
+      const next = this.querySelector<HTMLButtonElement>('[data-next]')!;
+      const category = this.querySelector<HTMLElement>('[data-category]')!;
+      const count = this.querySelector<HTMLElement>('[data-count]')!;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const desktop = window.matchMedia('(min-width: 768px)');
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-skill-tab]'));
+      const menu = this.querySelector<HTMLElement>('[data-skills-menu]')!;
+      const navigation = this.querySelector<HTMLElement>('[data-navigation]')!;
+      let active = 0;
+      let animation: Animation | undefined;
 
+      const select = (index: number, animate = true) => {
+        animation?.cancel();
+        active = (index + panels.length) % panels.length;
+        panels.forEach((panel, position) => { panel.hidden = position !== active; });
+        tabs.forEach((tab, position) => {
+          tab.setAttribute('aria-selected', String(position === active));
+          tab.tabIndex = position === active ? 0 : -1;
+        });
+        category.textContent = panels[active].dataset.categoryName ?? '';
+        count.textContent = `${active + 1} de ${panels.length}`;
+        if (animate && !motion.matches) {
+          animation = panels[active].animate([
+            { opacity: 0, transform: 'translateY(8px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ], { duration: 260, easing: 'ease-out' });
+        }
+      };
+      previous.addEventListener('click', () => select(active - 1));
+      next.addEventListener('click', () => select(active + 1));
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(index));
+        tab.addEventListener('keydown', (event) => {
+          let target = index;
+          if (event.key === 'ArrowDown') target = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowUp') target = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') target = 0;
+          else if (event.key === 'End') target = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          select(target);
+          tabs[target].focus();
+        });
+      });
+      const syncLayout = () => {
+        panels.forEach((panel, index) => {
+          panel.setAttribute('role', desktop.matches ? 'tabpanel' : 'region');
+          panel.setAttribute('aria-labelledby', desktop.matches ? tabs[index].id : panel.querySelector('h3')!.id);
+          panel.tabIndex = 0;
+        });
+        if (desktop.matches && navigation.contains(document.activeElement)) tabs[active].focus();
+        if (!desktop.matches && menu.contains(document.activeElement)) previous.focus();
+      };
+      desktop.addEventListener('change', syncLayout);
+      this.querySelector<HTMLElement>('[data-navigation]')!.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        select(active + (event.key === 'ArrowLeft' ? -1 : 1));
+      });
+      motion.addEventListener('change', () => { if (motion.matches) animation?.cancel(); });
+      previous.disabled = next.disabled = panels.length < 2;
+      select(0, false);
+      menu.hidden = false;
+      navigation.hidden = false;
+      syncLayout();
+    }
+  }
+  if (!customElements.get('skill-explorer')) customElements.define('skill-explorer', SkillExplorer);
+</script>
+
+<style>
+  skill-explorer { display: block; max-width: 48rem; margin-inline: auto; }
+  .skill-navigation { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 2rem; }
+  .skill-navigation[hidden], .skill-detail[hidden] { display: none; }
+  .skills-menu { display: none; }
+  .skill-option { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; border: 0; border-left: 2px solid transparent; background: transparent; text-align: left; color: var(--color-text-secondary); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: color 180ms ease, border-color 180ms ease; }
+  .skill-option:hover, .skill-option[aria-selected='true'] { color: var(--accent); }
+  .skill-option[aria-selected='true'] { border-left-color: var(--accent); }
+  .skill-option:focus-visible, .skill-detail:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skill-icon { display: inline-flex; flex-shrink: 0; }
+  .skill-icon :global(svg) { width: 20px; height: 20px; }
+  .skill-arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; padding: 0; border: 1px solid var(--color-border-light); border-radius: 50%; background: transparent; color: var(--foreground); cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+  .skill-arrow:hover { color: var(--accent); border-color: var(--accent); background: rgba(var(--accent-rgb), 0.06); }
+  .skill-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .skill-arrow:disabled { opacity: 0.4; cursor: default; }
+  .skill-position { min-width: 8rem; margin: 0; text-align: center; font-weight: 600; color: var(--accent); }
+  .skill-count { display: block; margin-top: 0.25rem; font-size: 0.8rem; font-weight: 400; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  .skills-content { min-width: 0; }
+  .skill-detail { padding: 0.25rem 0; }
+  .skill-detail + .skill-detail { margin-top: 2rem; }
+  skill-explorer[data-initialized] .skill-detail { margin-top: 0; }
+  .detail-icon { display: inline-flex; color: var(--accent); margin-bottom: 1.25rem; }
+  .detail-icon :global(svg) { width: 32px; height: 32px; }
+  .technology-list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .technology-list li { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-text-secondary); font-size: 0.875rem; }
+  .technology-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  @media (min-width: 768px) {
+    skill-explorer { max-width: none; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 2.5rem; }
+    .skill-navigation { display: none; }
+    .skills-menu:not([hidden]) { display: flex; flex-direction: column; gap: 0.25rem; padding-right: 1.25rem; border-right: 1px solid var(--color-border-light); }
+    skill-explorer:not([data-initialized]) .skills-content { grid-column: 1 / -1; }
+    .skills-content { min-height: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .skill-arrow, .skill-option { transition: none; } }
+</style>

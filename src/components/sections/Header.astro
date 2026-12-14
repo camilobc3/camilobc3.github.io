@@ -82,19 +82,25 @@ const activeIndex = Math.max(navItems.findIndex(({ href }) => {
             <div class="hidden md:block">
                 <ThemeToggle />
             </div>
-            <button type="button" aria-label="Abrir enlaces sociales" aria-controls="mobile-social-panel" aria-expanded="false" data-social-btn class="social-menu-btn md:hidden inline-flex items-center justify-center rounded-full text-[color:var(--color-text-secondary)]">
+            <button type="button" aria-label="Abrir opciones" aria-controls="mobile-social-panel" aria-expanded="false" data-social-btn class="social-menu-btn md:hidden inline-flex items-center justify-center rounded-full text-[color:var(--color-text-secondary)]">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 13.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
             </button>
         </div>
     </nav>
 
     <div id="mobile-social-panel" class="mobile-social-panel hidden md:hidden" data-social-panel>
-        <div class="mobile-social-surface mx-auto flex max-w-xs items-center justify-center gap-5 rounded-full border border-[var(--color-border-light)] px-5 py-3 shadow-lg backdrop-blur-xl">
+        <div class="mobile-social-surface mx-auto max-w-xs rounded-3xl border border-[var(--color-border-light)] px-5 py-4 shadow-lg backdrop-blur-xl">
+          <div class="flex items-center justify-between gap-4 border-b border-[var(--color-border-light)] pb-3 mb-4">
+            <span class="text-sm font-semibold text-foreground">Tema</span>
+            <ThemeToggle />
+          </div>
+          <div class="flex items-center justify-center gap-5">
             {socialLinks.map((item) => (
                 <a href={item.href} target="_blank" rel="noreferrer" class="social-link group text-[color:var(--color-text-secondary)]" aria-label={item.label}>
                     <span class="social-icon" set:html={item.icon} />
                 </a>
             ))}
+          </div>
         </div>
     </div>
 </header>
@@ -185,16 +191,21 @@ const activeIndex = Math.max(navItems.findIndex(({ href }) => {
     function closeSocialPanel() {
       socialPanel?.classList.add('hidden');
       socialBtn?.setAttribute('aria-expanded', 'false');
+      socialBtn?.setAttribute('aria-label', 'Abrir opciones');
     }
 
     socialBtn?.addEventListener('click', () => {
       const isOpen = !socialPanel?.classList.contains('hidden');
       socialPanel?.classList.toggle('hidden', isOpen);
       socialBtn.setAttribute('aria-expanded', String(!isOpen));
+      socialBtn.setAttribute('aria-label', isOpen ? 'Abrir opciones' : 'Cerrar opciones');
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeSocialPanel();
+      if (event.key === 'Escape' && socialBtn?.getAttribute('aria-expanded') === 'true') {
+        closeSocialPanel();
+        socialBtn.focus();
+      }
     });
 
     document.addEventListener('click', (event) => {
